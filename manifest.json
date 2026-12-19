@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "TubeNotes – YouTube Smart Notes",
+  "version": "1.0.0",
+  "description": "Capture timestamped notes while watching YouTube.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open TubeNotes"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
